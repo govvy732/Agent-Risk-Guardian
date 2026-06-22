@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent Risk Guardian — Bitget AI Hackathon S1</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+  
+  <header class="header">
+    <div class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 2 L4 8 v8 c0 7 5 12 12 14 7-2 12-7 12-14 V8 z"/>
+          <path d="M11 16 l3 3 7-7"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Agent Risk Guardian</h1>
+        <p class="tagline">Built for Bitget AI Hackathon S1 · Trading Infra Track</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="badge" id="status-badge">
+        <span class="status-dot" id="status-dot"></span>
+        <span id="status-text">CONNECTING</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- Hero status panel -->
+    <section class="hero-card">
+      <div class="hero-grid">
+        <div class="risk-meter-wrap">
+          <svg class="risk-meter" viewBox="0 0 200 120">
+            <defs>
+              <linearGradient id="meterGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#10b981"/>
+                <stop offset="30%" stop-color="#eab308"/>
+                <stop offset="60%" stop-color="#f97316"/>
+                <stop offset="100%" stop-color="#ef4444"/>
+              </linearGradient>
+            </defs>
+            <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#1f2937" stroke-width="14" stroke-linecap="round"/>
+            <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="url(#meterGradient)" stroke-width="14" stroke-linecap="round" id="meter-fill" stroke-dasharray="0 251"/>
+            <circle cx="100" cy="100" r="6" fill="#fff" id="meter-needle"/>
+          </svg>
+          <div class="risk-label">
+            <div class="risk-level" id="risk-level">SAFE</div>
+            <div class="risk-score" id="risk-score">0 / 100</div>
+          </div>
+        </div>
+        
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="stat-label">Account Equity</div>
+            <div class="stat-value" id="equity">$10,000.00</div>
+            <div class="stat-delta" id="equity-delta">+0.00%</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Open Positions</div>
+            <div class="stat-value" id="positions">0</div>
+            <div class="stat-delta" id="positions-delta">across 0 pairs</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Margin Ratio</div>
+            <div class="stat-value" id="margin">0%</div>
+            <div class="stat-delta" id="margin-delta">healthy</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Max Leverage</div>
+            <div class="stat-value" id="leverage">0x</div>
+            <div class="stat-delta" id="leverage-delta">conservative</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Two-column: alerts + kill switch -->
+    <section class="grid-2">
+      <div class="card alerts-card">
+        <div class="card-header">
+          <h2>🚨 Active Risk Alerts</h2>
+          <span class="pill" id="alert-count">0 alerts</span>
+        </div>
+        <div class="alerts-list" id="alerts-list">
+          <div class="empty-state">No alerts. Agent is operating within safe parameters.</div>
+        </div>
+      </div>
+
+      <div class="card kill-card">
+        <div class="card-header">
+          <h2>🛑 Kill Switch</h2>
+          <span class="pill" id="agent-state">RUNNING</span>
+        </div>
+        <div class="kill-content">
+          <div class="kill-state" id="kill-state">
+            <div class="kill-icon">✅</div>
+            <div class="kill-message">Agent is currently ACTIVE</div>
+            <div class="kill-submessage">All safety checks passing</div>
+          </div>
+          <div class="kill-actions">
+            <button class="btn btn-danger" id="btn-pause">⏸ PAUSE AGENT</button>
+            <button class="btn btn-success hidden" id="btn-resume">▶ RESUME AGENT</button>
+          </div>
+          <div class="kill-note">
+            <strong>How it works:</strong> When the Guardian detects critical risk, it auto-pauses the agent and notifies you. Manual pause is also available.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Demo controls -->
+    <section class="card demo-card">
+      <div class="card-header">
+        <h2>🎬 Live Demo Simulation</h2>
+        <span class="pill pill-info">Watch a full day of agent trading in 30 seconds</span>
+      </div>
+      <p class="demo-desc">
+        Click <strong>Next Scenario</strong> to advance through 9 realistic agent behaviors — from calm trading, to loss streaks, revenge trading, and finally a runaway bot. The Guardian will auto-pause when the situation becomes critical.
+      </p>
+      <div class="demo-progress">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="progress-label" id="progress-label">Scenario 0 / 9</div>
+      </div>
+      <div class="demo-controls">
+        <button class="btn btn-primary" id="btn-demo-next">▶ Next Scenario</button>
+        <button class="btn btn-secondary" id="btn-demo-auto">⏯ Auto-play</button>
+        <button class="btn btn-secondary" id="btn-demo-reset">↺ Reset</button>
+      </div>
+    </section>
+
+    <!-- Detection rules -->
+    <section class="card rules-card">
+      <div class="card-header">
+        <h2>🧠 Risk Detection Rules</h2>
+        <span class="pill">6 detectors</span>
+      </div>
+      <div class="rules-grid" id="rules-grid">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>
+        <strong>Agent Risk Guardian</strong> · Built for the Bitget AI Hackathon S1
+      </div>
+      <div class="footer-meta">
+        Trading Infra Track · Demo Mode
+      </div>
+    </footer>
+  </main>
+
+  <!-- Confirmation modal -->
+  <div class="modal hidden" id="resume-modal">
+    <div class="modal-content">
+      <h3>Confirm Resume</h3>
+      <p>Type <code>RESUME_AGENT</code> to confirm.</p>
+      <input type="text" id="resume-input" placeholder="Type confirmation code">
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="btn-cancel-resume">Cancel</button>
+        <button class="btn btn-success" id="btn-confirm-resume">Confirm Resume</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
